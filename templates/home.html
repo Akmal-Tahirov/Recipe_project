@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Последние рецепты</h1>
+<ul>
+    {% for recipe in latest_recipes %}
+        <li><a href="/recipes/{{ recipe.id }}/">{{ recipe.title }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

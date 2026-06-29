@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Профиль пользователя</h2>
+<p><strong>Имя:</strong> {{ user.username }}</p>
+<p><strong>Роль:</strong> {{ user.role }}</p>
+<p><strong>Дата регистрации:</strong> {{ user.created_at }}</p>
+
+<h3>Мои лайки</h3>
+<ul>
+    {% for recipe in user_likes %}
+        <li><a href="{% url 'recipe_detail' recipe.id %}">{{ recipe.title }}</a></li>
+    {% empty %}
+        <li>Вы ещё не лайкнули ни одного рецепта.</li>
+    {% endfor %}
+</ul>
+
+<h3>Мои комментарии</h3>
+<ul>
+    {% for comment in user_comments %}
+        <li>{{ comment.recipe.title }} → {{ comment.text }}</li>
+    {% empty %}
+        <li>Комментариев пока нет.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
